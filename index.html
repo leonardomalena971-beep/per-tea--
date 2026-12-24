@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una sorpresa di Natale 🎄</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Georgia, serif;
+  color: #fff8e9;
+  background: radial-gradient(circle at top, #286047, #102f29 60%, #071c1b);
+}
+
+.card {
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+  text-align: center;
+  background: #102b27;
+  border: 2px solid #d6b66b;
+  border-radius: 22px;
+  box-shadow: 0 15px 60px #0008;
+}
+
+h1 { color: #f5d98c; }
+.snow { font-size: 30px; color: #f5d98c; }
+
+p { font-size: 18px; line-height: 1.6; }
+
+input[type="text"] {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #c9b47e;
+  font-size: 17px;
+}
+
+button {
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: #c83c3c;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:hover { background: #a92d32; }
+
+.option {
+  display: block;
+  text-align: left;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #8e9d83;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.option input { margin-right: 10px; }
+
+.hidden { display: none; }
+
+#progress {
+  color: #f5d98c;
+  font-family: Arial, sans-serif;
+}
+
+#finalMessage {
+  text-align: left;
+}
+
+.small {
+  font-size: 13px;
+  color: #c9d8ce;
+}
+</style>
+</head>
+
+<body>
+<main class="card">
+
+<div class="snow">✦ ❄ ✦</div>
+
+<h1>Una piccola sorpresa di Natale</h1>
+
+<section id="gate">
+  <p>Prima di cominciare… una domanda speciale:</p>
+
+  <p><strong>Qual è la passione di Leonardo?</strong></p>
+
+  <form id="gateForm">
+    <input type="text" id="gateAnswer"
+      placeholder="Scrivi la risposta..." required>
+    <button type="submit">Conferma</button>
+  </form>
+
+  <p id="gateFeedback"></p>
+</section>
+
+<section id="quiz" class="hidden">
+  <p>Vediamo quanto conosci Leonardo! 🎁</p>
+  <p id="progress"></p>
+
+  <form id="quizForm">
+    <div id="questionArea"></div>
+    <button type="submit">Conferma risposta</button>
+  </form>
+</section>
+
+<section id="result" class="hidden">
+  <h1 id="resultTitle"></h1>
+  <p id="resultText"></p>
+</section>
+
+<section id="finalMessage" class="hidden">
+  <p>Ciao Tea come ben penso forse tu hai notato degli aspetti in me che non erano normali... le battute o i complimenti anche di persona. Volevo dirtelo così mi tolgo anche un peso tanto come hai concordato con me o la va, o la spacca;</p>
+
+  <p>TI AMO! BUON NATALE!</p>
+
+  <p>(anche se adesso te lo ho rovinato)</p>
+</section>
+
+<div class="small">Un piccolo pensiero natalizio 🎄</div>
+
+</main>
+
+<script>
+const questions = [
+{
+ q: "Qual è il colore preferito di Leonardo?",
+ a: ["Rosso", "Blu", "Verde"],
+ c: 0
+},
+{
+ q: "Leonardo preferisce il mare alla montagna?",
+ a: ["Vero", "Falso"],
+ c: 1
+},
+{
+ q: "Leonardo preferisce le macchine alle moto?",
+ a: ["Vero", "Falso"],
+ c: 1
+},
+{
+ q: "Leonardo preferisce parlare su WhatsApp o di persona?",
+ a: ["WhatsApp", "Di persona"],
+ c: 1
+},
+{
+ q: "Leonardo preferisce il dolce o il salato?",
+ a: ["Il dolce", "Il salato"],
+ c: 1
+},
+{
+ q: "A Leonardo piacciono i LEGO Technic?",
+ a: ["Sì", "No"],
+ c: 0
+},
+{
+ q: "Oltre al ciclismo Leonardo che sport fa?",
+ a: ["Calcio", "Nuoto", "Basket"],
+ c: 1
+},
+{
+ q: "Leonardo quante relazioni ha avuto a settembre?",
+ a: ["1", "2", "3"],
+ c: 1
+},
+{
+ q: "Leonardo preferisce la doccia calda o fredda?",
+ a: ["Calda", "Fredda"],
+ c: 1
+},
+{
+ q: "A Leonardo piace qualcuna in questo momento?",
+ a: ["Sì", "No"],
+ c: 0
+}
+];
+
+let current = 0;
+let score = 0;
+
+const gate = document.getElementById("gate");
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+const finalMessage = document.getElementById("finalMessage");
+
+document.getElementById("gateForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const answer = document.getElementById("gateAnswer")
+    .value.trim().toLowerCase();
+
+  if (answer === "bici" || answer === "la bici") {
+    gate.classList.add("hidden");
+    quiz.classList.remove("hidden");
+    showQuestion();
+  } else {
+    document.getElementById("gateFeedback").textContent =
+      "Non è questa la risposta, riprova! 🎄";
+  }
+});
+
+function showQuestion() {
+  const q = questions[current];
+
+  document.getElementById("progress").textContent =
+    "Domanda " + (current + 1) + " di 10";
+
+  document.getElementById("questionArea").innerHTML =
+    "<p><strong>" + q.q + "</strong></p>" +
+    q.a.map((answer, i) =>
+      `<label class="option">
+        <input type="radio" name="answer" value="${i}" required>
+        ${answer}
+      </label>`
+    ).join("");
+}
+
+document.getElementById("quizForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const selected = document.querySelector(
+    'input[name="answer"]:checked'
+  );
+
+  if (!selected) return;
+
+  if (Number(selected.value) === questions[current].c) {
+    score++;
+  }
+
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    quiz.classList.add("hidden");
+    result.classList.remove("hidden");
+
+    document.getElementById("resultTitle").textContent =
+      "Hai fatto " + score + "/10!";
+
+    if (score >= 5) {
+      document.getElementById("resultText").textContent =
+        "Hai superato il quiz. C'è una sorpresa per te… ❤️";
+
+      finalMessage.classList.remove("hidden");
+    } else {
+      document.getElementById("resultText").textContent =
+        "Non hai raggiunto 5 risposte corrette. Grazie per aver giocato! 🎄";
+    }
+  }
+});
+</script>
+
+</body>
+</html>
