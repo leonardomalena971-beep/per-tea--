@@ -5,8 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Una sorpresa di Natale 🎄</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -31,10 +34,19 @@ body {
   box-shadow: 0 15px 60px #0008;
 }
 
-h1 { color: #f5d98c; }
-.snow { font-size: 30px; color: #f5d98c; }
+h1 {
+  color: #f5d98c;
+}
 
-p { font-size: 18px; line-height: 1.6; }
+.snow {
+  font-size: 30px;
+  color: #f5d98c;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
 
 input[type="text"] {
   width: 100%;
@@ -55,7 +67,9 @@ button {
   cursor: pointer;
 }
 
-button:hover { background: #a92d32; }
+button:hover {
+  background: #a92d32;
+}
 
 .option {
   display: block;
@@ -67,9 +81,13 @@ button:hover { background: #a92d32; }
   cursor: pointer;
 }
 
-.option input { margin-right: 10px; }
+.option input {
+  margin-right: 10px;
+}
 
-.hidden { display: none; }
+.hidden {
+  display: none;
+}
 
 #progress {
   color: #f5d98c;
@@ -80,6 +98,11 @@ button:hover { background: #a92d32; }
   text-align: center;
 }
 
+#finalMessage h1 {
+  font-size: 38px;
+  color: #f5d98c;
+}
+
 .small {
   font-size: 13px;
   color: #c9d8ce;
@@ -88,6 +111,7 @@ button:hover { background: #a92d32; }
 </head>
 
 <body>
+
 <main class="card">
 
 <div class="snow">✦ ❄ ✦</div>
@@ -100,8 +124,12 @@ button:hover { background: #a92d32; }
   <p><strong>Qual è la passione di Leonardo?</strong></p>
 
   <form id="gateForm">
-    <input type="text" id="gateAnswer"
-      placeholder="Scrivi la risposta..." required>
+    <input
+      type="text"
+      id="gateAnswer"
+      placeholder="Scrivi la risposta..."
+      required
+    >
     <button type="submit">Conferma</button>
   </form>
 
@@ -123,16 +151,20 @@ button:hover { background: #a92d32; }
   <p id="resultText"></p>
 </section>
 
+<!-- NUOVO MESSAGGIO FINALE -->
 <section id="finalMessage" class="hidden">
   <h1>23:59 🎄</h1>
   <p>A quest'ora controlla i messaggi.</p>
 </section>
 
-<div class="small">Un piccolo pensiero natalizio 🎄</div>
+<div class="small">
+  Un piccolo pensiero natalizio 🎄
+</div>
 
 </main>
 
 <script>
+
 const questions = [
 {
  q: "Qual è il colore preferito di Leonardo?",
@@ -261,6 +293,7 @@ document.getElementById("quizForm").addEventListener("submit", function(e) {
     }
   }
 });
+
 </script>
 
 </body>
